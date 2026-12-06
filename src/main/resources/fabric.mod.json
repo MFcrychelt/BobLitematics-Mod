@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "minecavern_litematica_sync",
+  "version": "18.0.0",
+  "name": "Bob Litematics",
+  "description": "Двусторонняя синхронизация серверных строек с Litematica, нативная интеграция в GUI и безопасная фоновая загрузка схем.",
+  "authors": [
+    "Bob Litematics"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "me.minecavern.litematicasync.MineCavernLitematicaSyncMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": ">=26.3 <26.4",
+    "fabric-api": "*",
+    "litematica": ">=0.29.2"
+  }
+}

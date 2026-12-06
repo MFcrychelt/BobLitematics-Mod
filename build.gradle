@@ -1,0 +1,36 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.18.+'
+}
+
+group = 'me.minecavern'
+version = project.mod_version
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven {
+        url = 'https://masa.dy.fi/maven/sakura-ryoko'
+        content { includeGroupAndSubgroups('fi.dy.masa') }
+    }
+    maven { url = 'https://api.modrinth.com/maven' }
+    maven { url = 'https://maven.fallenbreath.me/releases' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    implementation "fi.dy.masa.malilib:malilib-fabric-${project.minecraft_version}:${project.malilib_version}"
+    // Положите собранный litematica-fabric-26.3-0.29.2.jar в папку libs/ (или установите в mavenLocal)
+    compileOnly fileTree(dir: 'libs', include: ['*.jar'])
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
