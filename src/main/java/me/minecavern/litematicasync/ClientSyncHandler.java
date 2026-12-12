@@ -313,6 +313,20 @@ public class ClientSyncHandler {
         return globallyVisible;
     }
 
+    public int getSyncedCount() {
+        return syncedPlacements.size();
+    }
+
+    public String getSyncedDisplayName(String projectId) {
+        if (projectId == null) return "";
+        SchematicPlacement sp = syncedPlacements.get(projectId);
+        if (sp == null || sp.getName() == null) return projectId;
+        String name = sp.getName().trim();
+        if (name.startsWith("[Bob] ")) name = name.substring(6).trim();
+        else if (name.startsWith("[MineCavern] ")) name = name.substring(13).trim();
+        return name.isEmpty() ? projectId : name;
+    }
+
     public void printSyncedList() {
         if (syncedPlacements.isEmpty()) {
             InfoUtils.showGuiOrInGameMessage(Message.MessageType.INFO, "Bob Litematics: активных серверных схем нет.");

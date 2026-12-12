@@ -25,6 +25,7 @@ public class ClientLayoutConfig {
     public int panelX = 8;
     public int panelY = 8;
     public String lastProjectId = "";
+    public String lastPlaceholderBlock = "EMERALD_BLOCK";
 
     private static ClientLayoutConfig instance;
 

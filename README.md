@@ -5,8 +5,8 @@ Fabric-мод для **Minecraft 26.3**, который синхронизиру
 ## Скачать
 
 - **Последний релиз:** [GitHub Releases](https://github.com/MFcrychelt/BobLitematics-Mod/releases/latest)
-- **Артефакт:** `MineCavernLitematicaSync-3.0.0.jar`
-- **Прямая копия в репозитории:** [`dist/MineCavernLitematicaSync-3.0.0.jar`](dist/MineCavernLitematicaSync-3.0.0.jar)
+- **Артефакт:** `MineCavernLitematicaSync-4.0.0.jar`
+- **Прямая копия в репозитории:** [`dist/MineCavernLitematicaSync-4.0.0.jar`](dist/MineCavernLitematicaSync-4.0.0.jar)
 
 ## Требования
 
@@ -21,7 +21,7 @@ Fabric-мод для **Minecraft 26.3**, который синхронизиру
 ## Установка
 
 1. Установите Fabric Loader и Fabric API.
-2. Положите `MineCavernLitematicaSync-3.0.0.jar` в `.minecraft/mods/`.
+2. Положите `MineCavernLitematicaSync-4.0.0.jar` в `.minecraft/mods/`.
 3. Установите Litematica и MaLiLib.
 4. Запустите Minecraft.
 
@@ -35,7 +35,7 @@ mkdir -p libs
 gradle build
 ```
 
-Готовый jar: `build/libs/MineCavernLitematicaSync-3.0.0.jar`.
+Готовый jar: `build/libs/MineCavernLitematicaSync-4.0.0.jar`.
 
 ## Документация
 

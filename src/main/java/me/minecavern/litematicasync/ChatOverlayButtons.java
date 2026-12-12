@@ -17,9 +17,9 @@ import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Минималистичная панель в чате без перехвата фокуса и Tab:
- * - По умолчанию всего 3 запоминающиеся кнопки: «Стройки», «Схемы: ВКЛ», «Меню мода».
- * - При включённом режиме прораба добавляются только 2 кнопки: «⬆ Схема» и «📡 Слой всем».
+ * Аккуратная быстрая панель в окне чата без перехвата фокуса и Tab:
+ * - Ширина кнопок измеряется по реальному шрифту (текст никогда не обрезается).
+ * - Цветной индикатор на кнопке «Схемы» позволяет мгновенно видеть статус боковым зрением.
  */
 public class ChatOverlayButtons {
 
@@ -33,38 +33,42 @@ public class ChatOverlayButtons {
             int curX = baseX;
             int curY = Math.max(4, Math.min(scaledHeight - 24, cfg.panelY));
 
-            curX = addBtn(screen, curX, curY, 60, "Стройки",
-                    "Открыть серверное меню строек, ресурсов и наград (/bob)", cfg, btn -> {
+            curX = addBtn(client, screen, curX, curY, "Стройки",
+                    "Открыть главное меню строек, ресурсов и наград (/bob)", cfg, btn -> {
                         client.setScreenAndShow(null);
-                        runServerCmd("bob");
+                        BobUiTheme.runServerCommand("bob");
                     });
             if (!cfg.horizontalLayout) { curX = baseX; curY += 21; }
 
-            String toggleLbl = syncHandler.isGloballyVisible() ? "Схемы: ВКЛ" : "Схемы: ВЫКЛ";
-            curX = addBtn(screen, curX, curY, 74, toggleLbl,
-                    "Скрыть или показать 3D-схемы Litematica на вашем экране", cfg, btn -> {
+            String toggleLbl = formatToggleLabel(syncHandler.isGloballyVisible());
+            curX = addBtn(client, screen, curX, curY, toggleLbl,
+                    "Мгновенно показать или скрыть серверные 3D-схемы Litematica", cfg, btn -> {
                         syncHandler.toggleAllPlacements();
-                        btn.setMessage(Component.literal(syncHandler.isGloballyVisible() ? "Схемы: ВКЛ" : "Схемы: ВЫКЛ"));
+                        btn.setMessage(Component.literal(formatToggleLabel(syncHandler.isGloballyVisible())));
                         refocusChatInput(screen);
                     });
             if (!cfg.horizontalLayout) { curX = baseX; curY += 21; }
 
-            curX = addBtn(screen, curX, curY, 72, "Меню мода",
-                    "Открыть окно Bob Litematics (отображение, загрузка схем, слои, настройка кнопок)", cfg, btn ->
+            curX = addBtn(client, screen, curX, curY, "Меню мода",
+                    "Открыть панель Bob Litematics: вид схем, загрузка, слои и настройки", cfg, btn ->
                             GuiBase.openGui(new MineCavernClientScreen(syncHandler)));
             if (!cfg.horizontalLayout) { curX = baseX; curY += 21; }
 
             if (cfg.foremanButtonsInChat) {
-                curX = addBtn(screen, curX, curY, 64, "⬆ Схема",
-                        "Загрузить вашу локальную .litematic схему в проект на сервере", cfg, btn ->
+                curX = addBtn(client, screen, curX, curY, "⬆ Схема",
+                        "Открыть мастер отправки вашей локальной .litematic схемы на сервер", cfg, btn ->
                                 GuiBase.openGui(new MineCavernPushPickerScreen(syncHandler)));
                 if (!cfg.horizontalLayout) { curX = baseX; curY += 21; }
 
-                addBtn(screen, curX, curY, 74, "📡 Слой всем",
-                        "Показать ваш текущий слой Litematica всей бригаде выбранного проекта", cfg, btn -> {
+                addBtn(client, screen, curX, curY, "📡 Слой всем",
+                        "Показать ваш текущий слой Litematica всей бригаде активного проекта", cfg, btn -> {
                             String pid = ClientLayoutConfig.get().lastProjectId;
                             if ((pid == null || pid.isBlank()) && !syncHandler.getSyncedPlacementIds().isEmpty()) {
                                 pid = syncHandler.getSyncedPlacementIds().iterator().next();
+                            }
+                            if (pid == null || pid.isBlank()) {
+                                GuiBase.openGui(new MineCavernLayerSyncScreen(syncHandler));
+                                return;
                             }
                             ClientUploadSender.syncCurrentLayerState(pid);
                             refocusChatInput(screen);
@@ -75,8 +79,13 @@ public class ChatOverlayButtons {
         });
     }
 
-    private static int addBtn(Screen screen, int x, int y, int w, String label, String tooltipText,
+    private static String formatToggleLabel(boolean visible) {
+        return visible ? "§a● §fСхемы" : "§7○ §fСхемы";
+    }
+
+    private static int addBtn(Minecraft client, Screen screen, int x, int y, String label, String tooltipText,
                               ClientLayoutConfig cfg, java.util.function.Consumer<Button> action) {
+        int w = Math.max(46, client.font.width(label) + 14);
         NonFocusableChatButton btn = new NonFocusableChatButton(x, y, w, 18, Component.literal(label), action::accept);
         if (tooltipText != null && !tooltipText.isEmpty()) {
             btn.setTooltip(Tooltip.create(Component.literal(tooltipText)));
@@ -91,13 +100,6 @@ public class ChatOverlayButtons {
                 screen.setFocused(child);
                 return;
             }
-        }
-    }
-
-    private static void runServerCmd(String cmdWithoutSlash) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player != null && mc.player.connection != null) {
-            mc.player.connection.sendCommand(cmdWithoutSlash);
         }
     }
 

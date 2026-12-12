@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "minecavern_litematica_sync",
-  "version": "18.0.0",
+  "version": "4.0.0",
   "name": "Bob Litematics",
   "description": "Двусторонняя синхронизация серверных строек с Litematica, нативная интеграция в GUI и безопасная фоновая загрузка схем.",
   "authors": [

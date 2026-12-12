@@ -57,6 +57,10 @@ public class MineCavernLitematicaSyncMod implements ClientModInitializer {
                                             ClientUploadSender.syncCurrentLayerState(StringArgumentType.getString(ctx, "projectId"));
                                             return 1;
                                         })))
+                        .then(ClientCommands.literal("replace").executes(ctx -> {
+                            Minecraft.getInstance().execute(() -> GuiBase.openGui(new MineCavernBlockReplaceScreen(syncHandler)));
+                            return 1;
+                        }))
                         .then(ClientCommands.literal("editor").executes(ctx -> {
                             Minecraft.getInstance().execute(() -> GuiBase.openGui(new MineCavernHudEditorScreen(syncHandler)));
                             return 1;
